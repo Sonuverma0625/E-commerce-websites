@@ -1,0 +1,31 @@
+{
+  "name": "darksidee-website",
+  "version": "1.0.0",
+  "description": "E-commerce platform dynamic backend server using Node.js, Express, and SQLite.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "init-db": "node db-init.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "darksidee",
+    "express",
+    "sqlite"
+  ],
+  "author": "Antigravity",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "jimp": "^1.6.1",
+    "jsonwebtoken": "^9.0.2",
+    "sharp": "^0.34.5",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

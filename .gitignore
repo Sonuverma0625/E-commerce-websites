@@ -1,0 +1,6 @@
+photo/
+node_modules/
+dist/
+.env
+*.db
+*.db.bak

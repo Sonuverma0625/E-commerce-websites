@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: darksidee-website
+    env: node
+    plan: free
+    buildCommand: npm install && npm run init-db
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: ./database.db # Change to /data/database.db if using a persistent disk (paid plan)
+
+    # SQLite database persistence configuration on Render:
+    # By default, Render Free Web Services use ephemeral storage, meaning database changes (new accounts, cart status)
+    # are wiped out when the service spins down or restarts.
+    #
+    # To enable permanent persistence, uncomment the block below and set DB_PATH to /data/database.db:
+    # disk:
+    #   name: sqlite-db
+    #   mountPath: /data
+    #   sizeGB: 1
