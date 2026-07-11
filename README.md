@@ -22,12 +22,13 @@ An e-commerce application with a static HTML/CSS/JavaScript frontend and a Node.
 |   |-- db-init.js
 |   |-- package.json
 |   `-- package-lock.json
+|-- package.json (deployment command wrapper)
 |-- .gitignore
 |-- render.yaml
 `-- README.md
 ```
 
-The generated SQLite database is stored at `backend/database.db` by default and is ignored by Git.
+The generated SQLite database is stored at `backend/database.db` by default and is ignored by Git. The root `package.json` forwards Render-compatible build and start commands to the backend.
 
 ## Local setup
 

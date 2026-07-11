@@ -1,0 +1,11 @@
+{
+  "name": "darksidee-website-deployment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Root deployment commands for the DarksideE frontend/backend project.",
+  "scripts": {
+    "postinstall": "npm install --prefix backend",
+    "init-db": "npm run init-db --prefix backend",
+    "start": "npm start --prefix backend"
+  }
+}
