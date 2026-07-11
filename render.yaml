@@ -3,8 +3,8 @@ services:
     name: darksidee-website
     env: node
     plan: free
-    buildCommand: npm install && npm run init-db
-    startCommand: npm start
+    buildCommand: cd backend && npm install && npm run init-db
+    startCommand: cd backend && npm start
     envVars:
       - key: PORT
         value: 3000
@@ -12,6 +12,8 @@ services:
         value: production
       - key: DB_PATH
         value: ./database.db # Change to /data/database.db if using a persistent disk (paid plan)
+      - key: JWT_SECRET
+        generateValue: true
 
     # SQLite database persistence configuration on Render:
     # By default, Render Free Web Services use ephemeral storage, meaning database changes (new accounts, cart status)

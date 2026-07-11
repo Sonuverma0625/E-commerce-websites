@@ -8,7 +8,8 @@ const jwt = require('jsonwebtoken');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const JWT_SECRET = 'darksidee-super-premium-secret-key-98765';
+const JWT_SECRET = process.env.JWT_SECRET || 'darksidee-super-premium-secret-key-98765';
+const frontendPath = path.join(__dirname, '../frontend');
 
 // Database setup
 const dbPath = process.env.DB_PATH || path.join(__dirname, 'database.db');
@@ -36,8 +37,8 @@ app.use('/api', (req, res, next) => {
   next();
 });
 
-// Serve static assets from project root
-app.use(express.static(__dirname));
+// Serve the browser application from the dedicated frontend directory.
+app.use(express.static(frontendPath));
 
 // JWT Authentication Middleware
 const authenticateToken = (req, res, next) => {
@@ -340,7 +341,7 @@ app.post('/api/newsletter', (req, res) => {
 // If page requested does not match API or direct asset, direct to index.html
 app.get('*', (req, res, next) => {
   if (req.url.startsWith('/api')) return next();
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.sendFile(path.join(frontendPath, 'index.html'));
 });
 
 // Start listening
